@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8">
+<title>CPO Christmas release</title>
+<meta name="claude:search" content="Interactive digital Christmas card for the CPO project team, styled as a go/no-go and a software deployment that goes comically wrong. Click Go, follow the release and end with a lit Christmas tree, fireworks, a plane pulled by reindeer and a crocodile in a Santa hat. New year greeting, holiday e-card, fake release.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3a1230;--paper:#fff8f3;--red:#c9183a;--soft:#f6dcd6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#6d2352;color:var(--ink);font:400 17px/1.45 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden}
+#scene,#fx{position:fixed;inset:0;width:100%;height:100%}
+#fx,#fly{pointer-events:none}
+main{position:relative;height:100%;overflow-y:auto;pointer-events:none;padding:clamp(14px,4vh,48px) 16px}
+#panel{pointer-events:auto;width:min(100%,460px);margin:0 auto;background:var(--paper);border-radius:22px;padding:20px 22px 22px;box-shadow:0 10px 0 #4b1539}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.06;font-weight:600;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 12px}
+button{font:500 18px/1 Fredoka,"Trebuchet MS",sans-serif;min-height:48px;padding:0 22px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #1b6f7a;outline-offset:3px}
+#logo{float:right;width:64px;height:64px;margin:0 0 6px 12px;border-radius:50%}
+#run ul,#run .bar{clear:both}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.bar{height:18px;border-radius:9px;background:var(--soft);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(120deg,#c9183a 0 14px,#fff 14px 28px);transition:width .9s}
+ul{list-style:none;margin:0;padding:0;min-height:136px;margin-bottom:10px}
+li{padding:5px 0;line-height:1.3}
+li small{display:block;font-size:15px;color:#7a4a68}
+.sign{font-weight:600;font-size:20px;margin-bottom:14px}
+.lang{color:#8c1531;font-weight:500}
+[hidden]{display:none!important}
+#hat{opacity:0;transform:translateY(-160px);transition:transform 1s cubic-bezier(.3,1.5,.6,1),opacity .2s}
+.live #hat{opacity:1;transform:none}
+.bulb{opacity:.25}.live .bulb{opacity:1;animation:tw 1.6s infinite alternate}
+.bulb:nth-child(2n){animation-delay:.8s!important}
+#star{fill:#a56a7c}.live #star{fill:#ffd95a}
+#glow{opacity:0;transition:opacity 1.5s}.live #glow{opacity:.45}
+.poke{cursor:pointer}#croc:focus-visible .body{stroke:#fff;stroke-width:4}
+#hint{animation:bob 1.1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-9px)}}
+.awake{display:none}.up .awake{display:inline}.up .asleep{display:none}
+@keyframes tw{to{opacity:.55}}
+#say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;text-align:center}
+#fly{position:fixed;left:0;top:47%;width:min(760px,170vw);transform:translateX(-110%);visibility:hidden}
+.live #fly{visibility:visible;animation:fly 13s linear 1s 2 both}
+@keyframes fly{from{transform:translateX(-105%)}to{transform:translateX(102vw)}}
+@media(max-width:600px){#fly{top:58%}}
+@media(min-width:900px){#panel{margin:0 0 0 5vw}#duo{transform:translateX(190px)}#hangar{transform:translateX(440px)}#say{left:68%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.live #fly{transform:none;left:4%}}
+</style></head><body>
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-label="Snowy airfield with a Christmas tree and a sleeping crocodile">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1a4f"/><stop offset=".45" stop-color="#a8325f"/><stop offset=".8" stop-color="#f39a7b"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4ef"/><stop offset="1" stop-color="#e9b9c0"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<circle cx="960" cy="180" r="52" fill="#ffe3c9"/>
+<path d="M0 590Q160 510 330 570T680 545T1000 560T1200 520V800H0Z" fill="#c9607a"/>
+<!-- control tower -->
+<g id="tower" class="poke" role="button" tabindex="0" aria-label="Call the control tower"><path d="M1080 640 1088 430h34l8 210z" fill="#7b2a5b"/><path d="M1108 430h14l8 210h-18z" fill="#5f1d49"/><path d="M1062 395h86l-14 40h-58z" fill="#ffd9a8"/><path d="M1086 395l3 40M1106 395v40M1126 395l-4 40" stroke="#7b2a5b" stroke-width="4"/><path d="M1056 382h98v14h-98z" fill="#5f1d49"/><path d="M1054 383q50-24 102 0z" fill="#fff4ef"/><path d="M1105 372v-38" stroke="#5f1d49" stroke-width="4"/><circle cx="1105" cy="332" r="5" fill="#ff4d5e"/></g>
+<!-- hangar -->
+<g id="hangar" class="poke" role="button" tabindex="0" aria-label="Check the hangar"><path d="M60 640V530q110-90 220 0v110z" fill="#7b2a5b"/><path d="M95 640v-92q75-55 150 0v92z" fill="#ffcf9c"/><path d="M132 640v-112M170 640v-119M208 640v-112" stroke="#b5506a" stroke-width="4"/><path d="M52 536q118-104 236 0q-118-76-236 0z" fill="#fff4ef"/></g>
+<path d="M0 640Q260 585 560 635T1200 610V800H0Z" fill="#f3cdca"/>
+<path d="M0 690Q300 640 620 680T1200 665V800H0Z" fill="url(#snow)"/>
+<g id="duo">
+<circle id="glow" cx="705" cy="560" r="230" fill="url(#gl)"/>
+<ellipse cx="712" cy="705" rx="90" ry="12" fill="#d99aa8"/>
+<g id="tree" class="poke" role="button" tabindex="0" aria-label="Inspect the Christmas tree">
+<path d="M694 660h24v44h-24z" fill="#6b3428"/>
+<path d="M706 420q18 62 58 88h-24q18 52 56 74h-28q20 54 52 82H592q34-28 54-82h-28q38-22 56-74h-24q40-26 56-88z" fill="#1f6b58"/>
+<path d="M706 420q18 62 58 88h-24q18 52 56 74h-28q20 54 52 82H730q10-120-24-244z" fill="#154f45"/>
+<path d="M650 508q28 14 56 6M618 582q44 20 80 6M592 664q60 14 110-2" stroke="#fff4ef" stroke-width="7" stroke-linecap="round" fill="none"/>
+<g id="bulbs"></g>
+<path id="star" d="M706 388l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z"/>
+</g>
+<!-- crocodile -->
+<g id="croc" class="poke" role="button" tabindex="0" aria-label="Wake up CROCOS the crocodile">
+<ellipse cx="520" cy="734" rx="108" ry="12" fill="#d99aa8"/>
+<path class="body" d="M424 722q-14-46 8-74q0 36 34 34q18-30 52-30q8-40 40-34q10 4 14 18l48 14q14 6 10 20q-4 12-22 12h-44q0 40-22 50z" fill="#5aa04c"/>
+<path d="M466 682q18-30 52-30l-8 12q-20 2-32 22zM442 722q50-12 100 0z" fill="#3f7d3b"/>
+<path d="M480 734v-22h20v22zM526 734v-22h20v22z" fill="#3f7d3b"/>
+<path d="M560 668h62" stroke="#2c5a2c" stroke-width="3"/><path d="M572 668l5 9 5-9zM590 668l5 9 5-9zM607 668l5 9 5-9z" fill="#fff"/>
+<circle cx="618" cy="654" r="3" fill="#2c5a2c"/>
+<path d="M520 690q22 14 46 0l2 14q-24 12-50 0z" fill="#c9183a"/><path d="M526 700l-10 34h16l6-30z" fill="#a3122f"/>
+<path class="asleep" d="M544 640q7 7 15 0" stroke="#20401f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g class="awake"><circle cx="552" cy="638" r="9" fill="#fff"/><circle cx="555" cy="638" r="4.5" fill="#20301f"/></g>
+<g class="asleep" fill="#fff4ef" font-family="Fredoka,sans-serif" font-weight="600"><text x="575" y="622" font-size="22">z</text><text x="592" y="602" font-size="30">z</text></g>
+<g id="hint"><path d="M434 566h72q12 0 12 12v14l14 16-22-4h-76q-12 0-12-12v-14q0-12 12-12z" fill="#fff" stroke="#3a1230" stroke-width="3" stroke-linejoin="round"/><text id="hintt" x="470" y="592" text-anchor="middle" font-size="18" font-weight="600" fill="#c9183a" font-family="Fredoka,sans-serif">Click me!</text></g>
+<g id="hat"><path d="M526 622q4-50 44-52q-8 24 4 46z" fill="#c9183a"/><circle cx="572" cy="570" r="9" fill="#fff"/><rect x="518" y="612" width="62" height="14" rx="7" fill="#fff"/></g>
+</g>
+<g><path d="M446 772v-28h8v28z" fill="#6b3428"/><rect x="415" y="742" width="92" height="28" rx="5" fill="#8d4a37"/><text x="461" y="762" font-size="18" font-weight="600" fill="#fff4ef" text-anchor="middle" font-family="Fredoka,sans-serif">CROCOS</text></g>
+</g>
+</svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg id="fly" viewBox="0 0 760 130" aria-hidden="true">
+<path d="M6 40q60-12 120 0t120 0v44q-60 12-120 0t-120 0l14-22z" fill="#fff8f3"/><text x="132" y="70" text-anchor="middle" font-size="25" font-weight="600" fill="#003145" font-family="Fredoka,sans-serif">See you in 2027!</text>
+<path d="M246 62h44" stroke="#3a1230" stroke-width="2"/>
+<path d="M300 58 282 14h26l34 38z" fill="#fff"/><path d="M308 14l34 38h-9l-33-38z" fill="#d5e3ec"/>
+<path d="M288 62q10-14 44-14h168q34 2 44 20q-8 16-44 16H350q-44-2-62-22z" fill="#00a1de"/><path d="M288 62q24 8 256 6q-8 16-44 16H350q-44-2-62-22z" fill="#f4f8fa"/><path d="M289 63q24 8 254 6" stroke="#003145" stroke-width="4" fill="none"/>
+<path d="M512 54q16 2 22 9h-20z" fill="#3a1230"/><path d="M350 58h146" stroke="#003145" stroke-width="5" stroke-dasharray="5 7"/>
+<path d="M440 70 372 112h24l84-42z" fill="#b9c8d2"/><rect x="408" y="88" width="36" height="15" rx="7" fill="#00a1de"/>
+<path d="M544 68q40 10 172-4" stroke="#3a1230" stroke-width="2" fill="none"/>
+<g id="deer"></g></svg>
+<main><section id="panel"><img id="logo" src="data:image/png;base64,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" alt="CPO project logo: CROCOS to SAP">
+<div id="start"><h1>CPO release 2027.0: go or no-go?</h1>
+<p>All preparations are complete, except for the oliebollen. The team is waiting for your decision.</p>
+<div class="row"><button class="go" id="go">Go!</button><button id="nogo">No-go</button></div></div>
+<div id="run" hidden><h1 id="pct">0% deployed</h1><div class="bar"><i id="fill"></i></div><ul id="log" aria-live="polite"></ul><button id="skip">Fast-track to go-live</button></div>
+<div id="end" hidden><h1 tabindex="-1" id="wish">Merry Christmas and a happy New Year!</h1>
+<p>The release was a success. Thank you, CPO team, for all the test rounds, go-lives and litres of coffee this year. Enjoy a well-earned break, and let’s make 2027 a great one together.</p>
+<p class="lang">Fijne kerstdagen en een gelukkig nieuwjaar! Joyeux Noël et bonne année !</p>
+<p class="sign">Best wishes, Niek</p>
+<p>Click CROCOS the crocodile for extra jokes. The tree, tower and hangar have a few too.</p>
+<div class="row"><button class="go" id="boom">Fireworks!</button><button id="again">Rollback</button></div></div>
+</section></main>
+<div id="say" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cols=['#ffd95a','#ff6b6b','#7fe0e8','#ffffff','#ff9ecb'];
+$('bulbs').innerHTML=[[690,490],[716,474],[736,500],[670,556],[702,540],[732,562],[762,574],[640,640],[676,622],[712,636],[746,618],[782,648],[694,590],[728,598]].map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y}" r="7" fill="${cols[i%5]}"/>`).join('');
+$('deer').innerHTML=[600,680].map((x,i)=>`<g transform="translate(${x} 50)"><path d="M2 22-8 40M8 24l2 18M30 24l-4 18M36 20l12 16" stroke="#6b3428" stroke-width="4" stroke-linecap="round"/><ellipse cx="19" cy="16" rx="21" ry="10" fill="#8d4a37"/><path d="M32 14 42-6l12 4-10 20z" fill="#8d4a37"/><ellipse cx="51" cy="-5" rx="11" ry="6" fill="#8d4a37"/><path d="M44-10q-8-8-4-18M41-18l-8-4M47-10q0-8 8-14M51-19l0-8" stroke="#4b1f1a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="62" cy="-5" r="${i?5:3}" fill="${i?'#ff3048':'#3a1230'}"/></g>`).join('');
+
+const steps=[
+[8,'SAP freeze verified','Confirmed. It is absolutely freezing.'],
+[16,'Christmas tree migrated to production','14 lights transferred, 1 is broken. Nobody knows which one.'],
+[25,'Stock Counting & Control: oliebollen','48 in the system, 31 on the plate. A trail of icing sugar is under investigation.'],
+[33,'Borrow Enhancements tested','Borrowed the neighbours’ gourmet set. Return date: TBD.'],
+[41,'Vendor Exchange: Christmas sweater','Sent back to the vendor. The vendor sent it back to us.'],
+[50,'Santa moved from sleigh to B777','The reindeer are still listed as a critical dependency.'],
+[58,'Dropshipment AF > KLM on its way','Champagne has left Paris. The cheese is travelling separately.'],
+[66,'CROCOS woken up','He will only cooperate in exchange for a Santa hat.'],
+[74,'CUR Reversal of Christmas dinner','Failed. The dessert has already been consumed.'],
+[82,'End-user training completed','Everyone passed “Unwrapping for Beginners”. Nobody read the manual.'],
+[90,'New Year’s resolutions scheduled','Immediately moved to the next sprint.'],
+[99,'Stress of 2026 deleted','Deliberately, no backup was made.'],
+[99,'Almost there, please hold','Grandma has submitted one last change request for the menu.'],
+[100,'Go-live!','']];
+let timer,n=0;
+const show=id=>['start','run','end'].forEach(k=>$(k).hidden=k!==id);
+function step(){
+  if(n===steps.length)return finish();
+  const [p,a,b]=steps[n++];
+  $('pct').textContent=p+'% deployed';$('fill').style.width=p+'%';
+  const li=document.createElement('li');li.textContent=a;
+  if(b){const s=document.createElement('small');s.textContent=b;li.append(s)}
+  $('log').prepend(li);while($('log').children.length>2)$('log').lastChild.remove();
+  if(p===66)B.classList.add('up');
+  timer=setTimeout(step,p===100?1200:4300);
+}
+function run(){clearTimeout(timer);n=0;$('log').textContent='';$('fill').style.width=0;show('run');step()}
+function finish(){show('end');B.classList.add('live','up');$('wish').focus({preventScroll:true});$('wish').style.outline='none';show5()}
+$('go').onclick=run;$('skip').onclick=()=>{clearTimeout(timer);finish()};
+const no=['Are you sure?','But it’s Christmas','Fine, go!'];let k=0;
+$('nogo').onclick=()=>{if(k===no.length)return run();$('nogo').textContent=no[k++];if(k===no.length)$('nogo').className='go'};
+$('again').onclick=()=>{B.classList.remove('live','up');k=0;$('nogo').textContent='No-go';$('nogo').className='';show('start');tell('Rollback successful. The extra Christmas kilos could not be reverted.')};
+$('boom').onclick=()=>show5();
+
+const lines={
+croc:['Is it 2027 yet? That’s when I retire.','I’m not legacy. I’m vintage.','A320, A350, and now the B777. Everybody is leaving me.','Has anyone migrated my Santa hat?','Two go-live streams? I can barely swim in one.','SAP can do a lot, but can it bite?','B787, B737, A330: no pushing please, form an orderly queue.','They want my data clean. I live in a swamp.','Just seat me next to the cheese board.'],
+tower:['IT go-live, you are cleared to land. Data migration, please hold.','Santa, you are number two behind the B777.','Unidentified object on final. It has antlers.'],
+hangar:['One sleigh in for maintenance. Material number not found.','Stock Rework: eight reindeer counted. Rudolph is in another plant.','Spare red nose available. Shelf life: until 26 December.'],
+tree:['14 lights in stock. The goods receipt says 15.','MTX Redesign: the star is now on top. Users are adjusting.','Please do not phase me out before January.']};
+const who={croc:'CROCOS',tower:'Control tower',hangar:'Hangar',tree:'Christmas tree'},at={};let hide;
+function tell(t){$('say').textContent=t;$('say').hidden=false;clearTimeout(hide);hide=setTimeout(()=>$('say').hidden=true,4200)}
+for(const id in lines){
+  const poke=()=>{if(id==='croc'){B.classList.add('up');$('hintt').textContent='More?'}const i=at[id]||0;at[id]=i+1;tell(who[id]+': “'+lines[id][i%lines[id].length]+'”')};
+  $(id).onclick=poke;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}};
+}
+$('scene').addEventListener('click',e=>{if(!e.target.closest('.poke')&&B.classList.contains('live'))burst(e.clientX,e.clientY)});
+
+const c=$('fx'),g=c.getContext('2d');let W,H,sparks=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const R=Math.random,flakes=Array.from({length:110},()=>({x:R(),y:R(),r:1+R()*2.6,s:.0006+R()*.0014,p:R()*7}));
+function burst(x,y){if(calm)return;const col=cols[R()*5|0];for(let i=0;i<56;i++){const a=i/56*6.283,v=2+R()*4;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col:R()<.25?'#fff':col})}}
+function show5(){for(let i=0;i<7;i++)setTimeout(()=>burst(W*(.08+R()*.84),H*(.08+R()*.4)),i*330)}
+function draw(){
+  g.clearRect(0,0,W,H);g.fillStyle='#fff';g.globalAlpha=.85;
+  for(const f of flakes){f.y+=f.s;if(f.y>1.02)f.y=-.02;g.beginPath();g.arc(f.x*W+Math.sin(f.y*9+f.p)*16,f.y*H,f.r,0,7);g.fill()}
+  sparks=sparks.filter(s=>s.l>0);
+  for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vx*=.975;s.vy=s.vy*.975+.045;s.l-=.012;g.globalAlpha=Math.max(s.l,0);g.fillStyle=s.col;g.beginPath();g.arc(s.x,s.y,3,0,7);g.fill()}
+  g.globalAlpha=1;if(!calm)requestAnimationFrame(draw);
+}
+draw();
+}
+</script></body></html>
